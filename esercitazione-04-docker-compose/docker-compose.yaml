@@ -1,0 +1,19 @@
+services:
+
+  backend:
+    image: somebanking-backend:compose
+    expose:
+      - "8000"
+
+  frontend:
+    image: somebanking-frontend:compose
+    expose:
+      - "80"
+
+  proxy:
+    image: somebanking-proxy:compose
+    ports:
+      - "127.0.0.1:8082:80"
+    depends_on:
+      - backend
+      - frontend
