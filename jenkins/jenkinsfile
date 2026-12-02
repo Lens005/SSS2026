@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone Repository') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/Lens005/SSS2026.git'
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                sh 'docker build -t somebanking-backend:jenkins esercitazione-03-somebanking/backend'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                sh 'docker build -t somebanking-frontend:jenkins esercitazione-03-somebanking/frontend'
+            }
+        }
+    }
+}
